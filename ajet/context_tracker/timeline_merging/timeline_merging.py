@@ -20,9 +20,13 @@ def is_timeline_mergeable(
         all_msg_match = True
         for i in range(len(target_timeline)):
             if timeline_compare_level == "text":
+                # Tool calls can carry different actions with identical empty text.
+                source, target = source_timeline[i], target_timeline[i]
                 same = (
-                    source_timeline[i].text_content_for_compare
-                    == target_timeline[i].text_content_for_compare
+                    source.role == target.role
+                    and source.text_content_for_compare == target.text_content_for_compare
+                    and source.tool_calls == target.tool_calls
+                    and source.tool_call_id == target.tool_call_id
                 )
             elif timeline_compare_level == "token":
                 same = source_timeline[i].token_arr == target_timeline[i].token_arr
