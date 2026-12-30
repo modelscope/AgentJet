@@ -71,8 +71,11 @@ def replace_token_ids(
 
     """
 
-    _begin_index = find_sublist_indices(token_container, begin_ids) + len(begin_ids)
+    begin_marker = find_sublist_indices(token_container, begin_ids)
     _end_index = find_sublist_indices(token_container, end_ids, reverse=True)
+    _begin_index = begin_marker + len(begin_ids)
+    if begin_marker < 0 or _end_index < _begin_index:
+        raise ValueError("Could not locate ordered response boundaries in the chat template.")
 
     if precise_token[-len(end_ids) :] == end_ids:  # remove end_ids token
         lack_normal_eos = False
