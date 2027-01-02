@@ -20,7 +20,6 @@ snapshot_download(
     repo_id=args.target,
     repo_type="dataset",
     local_dir=args.path,
-    resume_download=True,
 )
 
 time.sleep(2)
