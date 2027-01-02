@@ -11,16 +11,11 @@ if ms == "Y" or ms == "y":
     logger.success(res)
 
 else:
-    import os
-    import subprocess
+    from huggingface_hub import snapshot_download
 
     repo_name = input("model name: ").strip()
-    command = ["huggingface-cli", "download", "--resume-download", repo_name]
-    process = subprocess.run(command, env=os.environ, check=True)
-    if process.returncode == 0:
-        print(f"Download {repo_name} succeeded")
-    else:
-        print(f"Download {repo_name} failed")
+    snapshot_download(repo_id=repo_name)
+    print(f"Download {repo_name} succeeded")
 
 # python -m scripts.download_model
 # Qwen/Qwen3-0.6B
